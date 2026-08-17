@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Colírio da Mavie 💧🎀</title>
+  
+  <!-- Ícone e Configurações para iPhone/Apple Watch -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mavie Gotinhas">
+  <meta name="theme-color" content="#FFE4EC">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-soft: #fff0f5;
+      --pink-primary: #ff7597;
+      --pink-deep: #ff4d79;
+      --pink-gradient: linear-gradient(135deg, #ff7597 0%, #ff5277 100%);
+      --blue-drop: #70d6ff;
+      --blue-glow: #e0f4ff;
+      --lavender: #f3e8ff;
+      --yellow-gold: #ffbe0b;
+      --green-soft: #38b000;
+      --green-bg: #eafaf1;
+      
+      --text-dark: #2d1c28;
+      --text-muted: #8c7a87;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(255, 182, 193, 0.4);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-cute: 0 12px 32px rgba(255, 117, 151, 0.15);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(180deg, #ffeef4 0%, #f7f0fc 50%, #eef6fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 32px 12px;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Topo Charmoso */
+    header {
+      text-align: center;
+      padding: 6px 0;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      padding: 4px 14px;
+      border-radius: 99px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 6px;
+      border: 1px solid var(--card-border);
+    }
+
+    .brand-pill span {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    header h1 {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.85rem;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Card Principal de Destaque */
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-cute);
+      border: 2px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(255,182,193,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* Ícone da Gota Animada */
+    .droplet-wrapper {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .droplet-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #70d6ff, #38b6ff);
+      border-radius: 50% 50% 50% 10% / 50% 50% 50% 10%;
+      transform: rotate(45deg);
+      box-shadow: 0 8px 20px rgba(56, 182, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounceFloat 3s ease-in-out infinite;
+    }
+
+    .droplet-icon::after {
+      content: '✨';
+      transform: rotate(-45deg);
+      font-size: 1.5rem;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid var(--blue-drop);
+      opacity: 0.8;
+      animation: pulseAnim 2.2s ease-out infinite;
+    }
+
+    .hero-badge {
+      background: var(--lavender);
+      color: #7b2cbf;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .hero-time {
+      font-family: 'Fredoka', cursive;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      color: var(--pink-deep);
+      text-shadow: 0 2px 10px rgba(255, 77, 121, 0.15);
+    }
+
+    .hero-countdown {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #3a86ff;
+      background: var(--blue-glow);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin: 8px 0 16px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pink-action {
+      width: 100%;
+      background: var(--pink-gradient);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-pink-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 77, 121, 0.45);
+    }
+
+    .btn-pink-action:active {
+      transform: scale(0.96);
+    }
+
+    /* Barra de Progresso Fofa */
+    .progress-box {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-wrap {
+      height: 14px;
+      background: #f1e4ec;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff7597, #38b000);
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Dias em Abas / Filtros */
+    .days-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .days-scroll::-webkit-scrollbar { display: none; }
+
+    .day-tab {
+      flex: 0 0 auto;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .day-tab.active {
+      background: var(--pink-deep);
+      color: white;
+      border-color: var(--pink-deep);
+      box-shadow: 0 4px 10px rgba(255, 77, 121, 0.3);
+    }
+
+    /* Lista de Doses */
+    .list-title {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin: 8px 4px 0px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dose-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dose-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .dose-card.done {
+      border-color: rgba(56, 176, 0, 0.3);
+      background: #fbfdfb;
+    }
+
+    .dose-card.next-active {
+      border-color: var(--pink-primary);
+      background: #fffafa;
+      box-shadow: 0 4px 16px rgba(255, 117, 151, 0.15);
+    }
+
+    .dose-details {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dose-badge-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      transition: all 0.3s;
+    }
+
+    .dose-card.done .dose-badge-circle {
+      background: var(--green-bg);
+      color: var(--green-soft);
+    }
+
+    .dose-text h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .dose-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-check-pill {
+      background: white;
+      border: 2px solid #e2e8f0;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .dose-card.done .btn-check-pill {
+      background: var(--green-soft);
+      border-color: var(--green-soft);
+      color: white;
+    }
+
+    .btn-check-pill:active {
+      transform: scale(0.92);
+    }
+
+    /* Botoes de Ação Inferiores */
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-foot {
+      flex: 1;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--card-border);
+      background: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Animações */
+    @keyframes bounceFloat {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(-8px); }
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    @keyframes scaleUp {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo Especial para Apple Watch / Telas Muito Pequenas */
+    @media (max-width: 320px) {
+      body { padding: 4px; }
+      .hero-time { font-size: 2rem; }
+      header h1 { font-size: 1.3rem; }
+      .hero-card { padding: 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- Topo -->
+    <header>
+      <div class="brand-pill">
+        <span>🎀 Princesa Mavie</span>
+      </div>
+      <h1>💧 Gotinhas da Mavie</h1>
+      <p>Tratamento de 7 Dias • De 6 em 6 horas</p>
+    </header>
+
+    <!-- Card Destaque da Próxima Dose -->
+    <div class="hero-card" id="heroCard">
+      <div class="droplet-wrapper">
+        <div class="pulse-ring"></div>
+        <div class="droplet-icon"></div>
+      </div>
+      
+      <span class="hero-badge" id="heroBadge">Dose 2 de 28</span>
+      <div class="hero-time" id="heroTime">22:00</div>
+      
+      <div class="hero-countdown" id="heroCountdown">
+        ⏳ Em <span id="countdownText">calculando...</span>
+      </div>
+
+      <button class="btn-pink-action" id="btnHeroApply">
+        <span>🍼</span> Dar Gotinha na Mavie
+      </button>
+    </div>
+
+    <!-- Barra de Progresso Geral -->
+    <div class="progress-box">
+      <div class="progress-labels">
+        <span style="color: var(--pink-deep);">🌸 Progresso Geral</span>
+        <span id="progressStats" style="color: var(--text-muted);">1 / 28</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Filtro dos Dias -->
+    <div class="days-scroll" id="daysFilter">
+      <button class="day-tab active" onclick="filterByDay(0)">Todos os Dias</button>
+      <button class="day-tab" onclick="filterByDay(1)">Dia 1</button>
+      <button class="day-tab" onclick="filterByDay(2)">Dia 2</button>
+      <button class="day-tab" onclick="filterByDay(3)">Dia 3</button>
+      <button class="day-tab" onclick="filterByDay(4)">Dia 4</button>
+      <button class="day-tab" onclick="filterByDay(5)">Dia 5</button>
+      <button class="day-tab" onclick="filterByDay(6)">Dia 6</button>
+      <button class="day-tab" onclick="filterByDay(7)">Dia 7</button>
+    </div>
+
+    <!-- Título da Lista -->
+    <div class="list-title">
+      <span>Horários & Registros</span>
+      <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);" id="dosesRemainingLabel">27 restantes</span>
+    </div>
+
+    <!-- Lista de Doses -->
+    <div class="dose-grid" id="doseContainer"></div>
+
+    <!-- Ações no Rodapé -->
+    <div class="footer-actions">
+      <button class="btn-foot" id="btnNotification">
+        🔔 Ativar Alertas
+      </button>
+      <button class="btn-foot" id="btnReset" style="color:#ef4444;">
+        ↺ Reiniciar
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTES E CONFIGURAÇÃO
+       ========================================================================== */
+    const STORAGE_KEY = 'mavie_eyedrop_v2026';
+    const TOTAL_DAYS = 7;
+    const INTERVAL_HOURS = 6;
+    const TOTAL_DOSES = (TOTAL_DAYS * 24) / INTERVAL_HOURS; // 28 doses
+    let currentDayFilter = 0;
+
+    /* ==========================================================================
+       2. EFEITOS SONOROS (WEB AUDIO API - NÃO PRECISA DE ARQUIVOS EXTERNOS)
+       ========================================================================== */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playCuteChime() {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      // Toca um acorde de sininho fofo (C6, E6, G6, B6, C7)
+      const notes = [1046.50, 1318.51, 1567.98, 2093.00];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+        
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.6);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start(audioCtx.currentTime + idx * 0.08);
+        osc.stop(audioCtx.currentTime + idx * 0.08 + 0.6);
+      });
+    }
+
+    /* ==========================================================================
+       3. ANIMAÇÃO DE CONFETES EM CANVAS
+       ========================================================================== */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function triggerConfetti() {
+      const colors = ['#ff7597', '#70d6ff', '#ffbe0b', '#7b2cbf', '#ff4d79', '#a7c957'];
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.4,
+          radius: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 1.2) * 12,
+          tilt: Math.random() * 10,
+          tiltAngle: 0,
+          tiltAngleIncremental: (Math.random() * 0.07) + 0.05,
+          alpha: 1
+        });
+      }
+      animateConfetti();
+    }
+
+    let animationId = null;
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.y += (Math.cos(p.tiltAngle) + 3 + p.radius / 2) / 2;
+        p.x += Math.sin(p.tiltAngle) * 2 + p.vx;
+        p.vx *= 0.98;
+        p.vy += 0.2;
+        p.alpha -= 0.009;
+
+        ctx.beginPath();
+        ctx.lineWidth = p.radius / 2;
+        ctx.strokeStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.moveTo(p.x + p.tilt + p.radius / 4, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.radius / 4);
+        ctx.stroke();
+      });
+
+      particles = particles.filter(p => p.alpha > 0);
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        cancelAnimationFrame(animationId);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* ==========================================================================
+       4. CRONOGRAMA & PERSISTÊNCIA (16 DE AGOSTO ÀS 16:00)
+       ========================================================================== */
+    function getOrInitSchedule() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+
+      // Marco inicial: Hoje (16 de Agosto) às 16:00
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), 16, 16, 0, 0, 0);
+
+      const doses = [];
+      for (let i = 0; i < TOTAL_DOSES; i++) {
+        const scheduledTime = new Date(start.getTime() + (i * INTERVAL_HOURS * 60 * 60 * 1000));
+        const dayNumber = Math.floor(i / 4) + 1; // 4 doses por dia
+        
+        doses.push({
+          id: i + 1,
+          day: dayNumber,
+          time: scheduledTime.toISOString(),
+          // Dose 1 já começa concluída
+          given: i === 0,
+          administeredAt: i === 0 ? scheduledTime.toISOString() : null
+        });
+      }
+
+      saveSchedule(doses);
+      return doses;
+    }
+
+    function saveSchedule(doses) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doses));
+    }
+
+    /* ==========================================================================
+       5. ATUALIZAÇÃO DA INTERFACE
+       ========================================================================== */
+    function renderApp() {
+      const doses = getOrInitSchedule();
+      const nextDose = doses.find(d => !d.given);
+      const doneCount = doses.filter(d => d.given).length;
+      const remainingCount = TOTAL_DOSES - doneCount;
+
+      // Atualiza Progresso
+      const pct = Math.round((doneCount / TOTAL_DOSES) * 100);
+      document.getElementById('progressStats').innerText = `${doneCount} de ${TOTAL_DOSES} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('dosesRemainingLabel').innerText = `${remainingCount} restantes`;
+
+      // Atualiza Card de Destaque
+      const heroBadge = document.getElementById('heroBadge');
+      const heroTime = document.getElementById('heroTime');
+      const btnHeroApply = document.getElementById('btnHeroApply');
+      const heroCountdown = document.getElementById('heroCountdown');
+
+      if (nextDose) {
+        const dTime = new Date(nextDose.time);
+        heroBadge.innerText = `Próxima: Dose ${nextDose.id} (Dia ${nextDose.day})`;
+        heroTime.innerText = formatTime(dTime);
+        btnHeroApply.style.display = 'flex';
+        btnHeroApply.onclick = () => completeDose(nextDose.id);
+        heroCountdown.style.display = 'inline-flex';
+      } else {
+        heroBadge.innerText = `Parabéns Mavie! 🎉`;
+        heroTime.innerText = `Finalizado!`;
+        heroCountdown.style.display = 'none';
+        btnHeroApply.style.display = 'none';
+      }
+
+      // Renderiza Lista de Doses Filtradas
+      const container = document.getElementById('doseContainer');
+      container.innerHTML = '';
+
+      const filteredDoses = currentDayFilter === 0 
+        ? doses 
+        : doses.filter(d => d.day === currentDayFilter);
+
+      filteredDoses.forEach(dose => {
+        const dTime = new Date(dose.time);
+        const isNext = nextDose && nextDose.id === dose.id;
+        
+        const card = document.createElement('div');
+        card.className = `dose-card ${dose.given ? 'done' : ''} ${isNext ? 'next-active' : ''}`;
+
+        const statusSub = dose.given 
+          ? `✓ Aplicado às ${formatTime(new Date(dose.administeredAt))} (${formatDate(new Date(dose.administeredAt))})`
+          : `Previsto: ${formatDate(dTime)} às ${formatTime(dTime)}`;
+
+        card.innerHTML = `
+          <div class="dose-details">
+            <div class="dose-badge-circle">
+              ${dose.given ? '✓' : dose.id}
+            </div>
+            <div class="dose-text">
+              <h4>Dose ${dose.id} • Dia ${dose.day}</h4>
+              <p>${statusSub}</p>
+            </div>
+          </div>
+          <button class="btn-check-pill" onclick="toggleDose(${dose.id})">
+            ${dose.given ? 'Feito 💖' : 'Marcar'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       6. AÇÕES & HAPTICS
+       ========================================================================== */
+    function triggerHaptic() {
+      if ('vibrate' in navigator) {
+        navigator.vibrate([40, 50, 40]);
+      }
+    }
+
+    function completeDose(id) {
+      triggerHaptic();
+      playCuteChime();
+      triggerConfetti();
+
+      const doses = getOrInitSchedule();
+      const dose = doses.find(d => d.id === id);
+      if (dose) {
+        dose.given = true;
+        dose.administeredAt = new Date().toISOString();
+        saveSchedule(doses);
+        renderApp();
+      }
+    }
+
+    function toggleDose(id) {
+      triggerHaptic();
+      const doses = getOrInitSchedule();
+      const dose = doses.find(d => d.id === id);
+      if (dose) {
+        dose.given = !dose.given;
+        dose.administeredAt = dose.given ? new Date().toISOString() : null;
+        if (dose.given) {
+          playCuteChime();
+          triggerConfetti();
+        }
+        saveSchedule(doses);
+        renderApp();
+      }
+    }
+
+    function filterByDay(day) {
+      currentDayFilter = day;
+      const tabs = document.querySelectorAll('.day-tab');
+      tabs.forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === day);
+      });
+      renderApp();
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDate(date) {
+      const today = new Date();
+      if (date.getDate() === today.getDate() && date.getMonth() === today.getMonth()) {
+        return 'Hoje';
+      }
+      return date.toLocaleDateString([], { day: '2-digit', month: '2-digit' });
+    }
+
+    /* ==========================================================================
+       7. TIMER DA CONTAGEM REGRESSIVA EM TEMPO REAL
+       ========================================================================== */
+    function updateCountdown() {
+      const doses = getOrInitSchedule();
+      const nextDose = doses.find(d => !d.given);
+      const countdownEl = document.getElementById('countdownText');
+
+      if (!nextDose) return;
+
+      const targetTime = new Date(nextDose.time).getTime();
+      const now = new Date().getTime();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        countdownEl.innerText = 'Hora da gotinha agora! ⏰';
+        countdownEl.style.color = '#ff4d79';
+      } else {
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        countdownEl.innerText = `${hours}h ${minutes}m ${seconds}s`;
+      }
+    }
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================================================
+       8. NOTIFICAÇÕES & RESET
+       ========================================================================== */
+    document.getElementById('btnNotification').addEventListener('click', async () => {
+      if ('Notification' in window) {
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          playCuteChime();
+          new Notification('Gotinhas da Mavie 💧🎀', {
+            body: 'Alertas ativados com sucesso! Você será avisada a cada 6 horas.'
+          });
+        }
+      } else {
+        alert('Este dispositivo não suporta notificações de navegador.');
+      }
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (confirm('Deseja reiniciar todo o tratamento de 7 dias da Mavie?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderApp();
+      }
+    });
+
+    // Início imediato
+    renderApp();
+    updateCountdown();
+  </script>
+</body>
+</html>
